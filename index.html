@@ -3,424 +3,1381 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vedics.net - Ancient Wisdom, Modern Living</title>
-    <meta name="description" content="Discover the power of Vedic wisdom through transformative programs, astrology insights, and authentic wellness products.">
+    <title>Vedics.net — Ancient Wisdom, Modern Living</title>
+    <meta name="description" content="Discover the transformative power of Vedic wisdom. Personal transformation, Jyotish astrology, and Ayurvedic wellness — all powered by AI.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Sans+Devanagari:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --saffron: #FF9933;
-            --deep-maroon: #6B1D1D;
-            --gold: #D4A843;
-            --cream: #FFF8F0;
-            --dark-bg: #0D0907;
-            --card-bg: #1A1210;
-            --card-border: #2A1F1A;
-            --text-primary: #F5F0EB;
-            --text-secondary: #B8A99A;
+            --saffron: #E8872B;
+            --saffron-light: #FF9F43;
+            --gold: #C6993E;
+            --gold-light: #E2B955;
+            --deep-wine: #4A1526;
+            --dark-base: #080604;
+            --dark-surface: #110D0A;
+            --dark-elevated: #1A1410;
+            --dark-border: #2A2018;
+            --text-bright: #F0EBE3;
+            --text-mid: #C4B8A8;
+            --text-dim: #8A7E72;
+            --accent-blue: #5B8FBF;
+            --accent-green: #6B9B6F;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--dark-bg);
-            color: var(--text-primary);
-            min-height: 100vh;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background: var(--dark-base);
+            color: var(--text-bright);
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Animated background */
-        .bg-pattern {
+        /* ── Noise texture overlay ── */
+        body::before {
+            content: '';
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(255, 153, 51, 0.06) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 20%, rgba(212, 168, 67, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(107, 29, 29, 0.08) 0%, transparent 50%);
-            z-index: 0;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
             pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
         }
 
-        /* Floating particles */
+        /* ── Utility ── */
+        .heading { font-family: 'Cinzel', serif; }
+        .heading-decorative { font-family: 'Cinzel Decorative', serif; }
+        .devanagari { font-family: 'Noto Sans Devanagari', sans-serif; }
+        .gold-text {
+            background: linear-gradient(135deg, var(--saffron), var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-pad { padding: 100px 24px; }
+        .max-container { max-width: 1200px; margin: 0 auto; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+
+        .ornament {
+            display: block;
+            text-align: center;
+            color: var(--gold);
+            font-size: 1.4rem;
+            letter-spacing: 12px;
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        /* ── Floating particles ── */
         .particle {
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
-            animation: float linear infinite;
+            animation: particleFloat linear infinite;
             opacity: 0;
         }
-        @keyframes float {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            15% { opacity: 0.5; transform: translateY(80vh) scale(1); }
+            85% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(0.5); opacity: 0; }
         }
 
-        .content { position: relative; z-index: 1; }
-
-        /* Header */
-        header {
-            text-align: center;
-            padding: 80px 20px 40px;
+        /* ═══════════════════════════════════════
+           NAVIGATION
+        ═══════════════════════════════════════ */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 0 32px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8, 6, 4, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(198, 153, 62, 0.08);
+            transition: all 0.4s;
         }
-
-        .om-symbol {
-            font-size: 64px;
-            margin-bottom: 16px;
-            display: block;
-            animation: pulse 3s ease-in-out infinite;
+        nav.scrolled {
+            background: rgba(8, 6, 4, 0.92);
+            border-bottom-color: rgba(198, 153, 62, 0.15);
         }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.05); opacity: 1; }
+        .nav-brand {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            text-decoration: none;
+            letter-spacing: 3px;
         }
-
-        h1 {
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            color: var(--text-mid);
+            text-decoration: none;
             font-family: 'Cinzel', serif;
-            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0; right: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold-light); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-hamburger span {
+            width: 24px; height: 1.5px;
+            background: var(--gold-light);
+            transition: all 0.3s;
+        }
+
+        /* ═══════════════════════════════════════
+           HERO
+        ═══════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 40%, rgba(232, 135, 43, 0.06), transparent),
+                radial-gradient(ellipse 60% 80% at 20% 80%, rgba(74, 21, 38, 0.12), transparent),
+                radial-gradient(ellipse 50% 50% at 80% 20%, rgba(198, 153, 62, 0.04), transparent);
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+        .hero-om {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 24px;
+            animation: omPulse 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(232, 135, 43, 0.3));
+        }
+        @keyframes omPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 40px rgba(232, 135, 43, 0.3)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 60px rgba(232, 135, 43, 0.5)); }
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
             font-weight: 700;
-            background: linear-gradient(135deg, var(--saffron), var(--gold), var(--saffron));
-            background-size: 200% auto;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--saffron-light), var(--gold-light), #fff, var(--gold));
+            background-size: 300% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: shimmer 4s ease-in-out infinite;
-            margin-bottom: 12px;
+            animation: heroShimmer 6s ease-in-out infinite;
         }
-        @keyframes shimmer {
+        @keyframes heroShimmer {
             0%, 100% { background-position: 0% center; }
-            50% { background-position: 200% center; }
+            50% { background-position: 300% center; }
         }
 
-        .tagline {
-            font-size: clamp(1rem, 2.5vw, 1.25rem);
-            color: var(--text-secondary);
-            font-weight: 300;
-            letter-spacing: 2px;
+        .hero-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            color: var(--text-mid);
+            letter-spacing: 6px;
             text-transform: uppercase;
+            margin-bottom: 32px;
+            font-weight: 400;
         }
 
-        .divider {
-            width: 120px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            margin: 40px auto;
-        }
-
-        /* Sanskrit verse */
-        .verse {
-            text-align: center;
-            padding: 0 20px 40px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .verse p {
-            font-style: italic;
+        .hero-verse {
+            font-size: 1.25rem;
             color: var(--gold);
-            font-size: 1.05rem;
-            line-height: 1.8;
-            opacity: 0.85;
+            opacity: 0.7;
+            margin-bottom: 6px;
+            font-style: italic;
         }
-        .verse .translation {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-top: 8px;
-            font-style: normal;
-        }
-
-        /* Cards Section */
-        .cards-section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px 20px 80px;
+        .hero-verse-translation {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            margin-bottom: 48px;
         }
 
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
             text-decoration: none;
-            color: inherit;
-            display: block;
+            color: var(--dark-base);
+            background: linear-gradient(135deg, var(--gold), var(--saffron-light));
+            border-radius: 60px;
+            transition: all 0.4s;
+            box-shadow: 0 4px 30px rgba(198, 153, 62, 0.3);
+        }
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 50px rgba(198, 153, 62, 0.5);
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+        .hero-scroll-hint .arrow { font-size: 1.2rem; }
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ═══════════════════════════════════════
+           ABOUT — What is Vedics?
+        ═══════════════════════════════════════ */
+        .about {
+            background: linear-gradient(180deg, var(--dark-base) 0%, var(--dark-surface) 50%, var(--dark-base) 100%);
             position: relative;
         }
-        .card::before {
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .about-text h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        .about-text p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-mid);
+            margin-bottom: 20px;
+        }
+        .about-text p strong {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .stat-item {
+            padding: 24px;
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            background: rgba(26, 20, 16, 0.5);
+        }
+        .stat-number {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2rem;
+            color: var(--gold-light);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        .about-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .vedic-pillar {
+            padding: 28px;
+            border-left: 2px solid var(--gold);
+            background: linear-gradient(90deg, rgba(198, 153, 62, 0.05), transparent);
+            border-radius: 0 12px 12px 0;
+        }
+        .vedic-pillar h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 1rem;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .vedic-pillar p {
+            font-size: 1rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════
+           VEDIC SCIENCES EXPLAINED
+        ═══════════════════════════════════════ */
+        .sciences {
+            background: var(--dark-surface);
+            position: relative;
+        }
+        .sciences::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.2;
+        }
+        .sciences-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 64px;
+        }
+        .sciences-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 16px;
+        }
+        .sciences-header p {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+        }
+
+        .science-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+        .science-card {
+            padding: 48px 36px;
+            border: 1px solid var(--dark-border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s;
+        }
+        .science-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .science-card:nth-child(1)::before { background: radial-gradient(circle at 50% 100%, rgba(232, 135, 43, 0.08), transparent 70%); }
+        .science-card:nth-child(2)::before { background: radial-gradient(circle at 50% 100%, rgba(91, 143, 191, 0.08), transparent 70%); }
+        .science-card:nth-child(3)::before { background: radial-gradient(circle at 50% 100%, rgba(107, 155, 111, 0.08), transparent 70%); }
+        .science-card:hover::before { opacity: 1; }
+        .science-card:hover { border-color: rgba(198, 153, 62, 0.2); }
+
+        .science-icon {
+            font-size: 3rem;
+            margin-bottom: 24px;
+            display: block;
+        }
+        .science-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        .science-card .sanskrit {
+            font-size: 0.95rem;
+            color: var(--gold);
+            opacity: 0.6;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .science-card p {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .science-card ul {
+            list-style: none;
+        }
+        .science-card li {
+            padding: 5px 0;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .science-card li::before {
+            content: '◈';
+            color: var(--gold);
+            font-size: 0.6rem;
+        }
+
+        /* ═══════════════════════════════════════
+           PLATFORMS — Three Product Cards
+        ═══════════════════════════════════════ */
+        .platforms {
+            background: linear-gradient(180deg, var(--dark-surface) 0%, var(--dark-base) 100%);
+        }
+        .platforms-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 64px;
+        }
+        .platforms-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 16px;
+        }
+        .platforms-header p {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+        }
+
+        .platform-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .platform-card {
+            background: var(--dark-elevated);
+            border: 1px solid var(--dark-border);
+            border-radius: 24px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+        .platform-card::after {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--saffron), var(--gold));
+            border-radius: 24px 24px 0 0;
             opacity: 0;
-            transition: opacity 0.3s;
+            transition: opacity 0.4s;
         }
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 153, 51, 0.3);
-            box-shadow: 0 20px 60px rgba(255, 153, 51, 0.1), 0 0 40px rgba(255, 153, 51, 0.05);
-        }
-        .card:hover::before { opacity: 1; }
+        .platform-card:nth-child(1)::after { background: linear-gradient(90deg, var(--saffron), var(--gold)); }
+        .platform-card:nth-child(2)::after { background: linear-gradient(90deg, #4A7AB5, #7BA3CF); }
+        .platform-card:nth-child(3)::after { background: linear-gradient(90deg, var(--accent-green), #8BC48F); }
 
-        .card-icon {
-            width: 100%;
+        .platform-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            border-color: rgba(198, 153, 62, 0.2);
+        }
+        .platform-card:hover::after { opacity: 1; }
+
+        .platform-logo {
             height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 80px;
+            padding: 32px;
             position: relative;
-            overflow: hidden;
-            padding: 24px;
         }
-        .card-icon img {
-            max-height: 160px;
-            max-width: 80%;
+        .platform-logo img {
+            max-height: 150px;
+            max-width: 75%;
             object-fit: contain;
-            z-index: 1;
-            filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
-            transition: transform 0.4s ease;
+            filter: drop-shadow(0 8px 30px rgba(0,0,0,0.4));
+            transition: transform 0.5s;
         }
-        .card-icon img.circle-logo {
-            width: 150px;
-            height: 150px;
+        .platform-logo img.circle {
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid var(--gold);
-            box-shadow: 0 0 30px rgba(255, 153, 51, 0.2);
+            border: 2px solid rgba(198, 153, 62, 0.4);
         }
-        .card:hover .card-icon img {
-            transform: scale(1.05);
-        }
-        .card-icon::after {
+        .platform-card:hover .platform-logo img { transform: scale(1.06); }
+        .platform-logo::after {
             content: '';
             position: absolute;
             bottom: 0; left: 0; right: 0;
-            height: 60px;
-            background: linear-gradient(to top, var(--card-bg), transparent);
-            z-index: 2;
+            height: 80px;
+            background: linear-gradient(to top, var(--dark-elevated), transparent);
         }
+        .platform-logo.bg-transform { background: linear-gradient(160deg, #1a0e05, #261408, #1a0e05); }
+        .platform-logo.bg-astro { background: linear-gradient(160deg, #08101a, #141f10, #08101a); }
+        .platform-logo.bg-store { background: linear-gradient(160deg, #081a0e, #0f2614, #081a0e); }
+        .platform-logo .emoji-icon { font-size: 72px; z-index: 1; }
 
-        .card-icon.transform { background: linear-gradient(135deg, #1a0f08, #2d1a0f, #1a0f08); }
-        .card-icon.astro { background: linear-gradient(135deg, #0a0f1a, #1a1508, #0a0f1a); }
-        .card-icon.store { background: linear-gradient(135deg, #0a1a0f, #0f2d1a, #0a1a0f); }
-
-        .card-body {
-            padding: 28px 28px 32px;
+        .platform-body {
+            padding: 28px 32px 36px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
-
-        .card-badge {
-            display: inline-block;
-            padding: 4px 14px;
+        .platform-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
             border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 14px;
-        }
-        .badge-transform { background: rgba(255, 153, 51, 0.15); color: var(--saffron); }
-        .badge-astro { background: rgba(100, 149, 237, 0.15); color: #6495ED; }
-        .badge-store { background: rgba(76, 175, 80, 0.15); color: #66BB6A; }
-
-        .card h2 {
             font-family: 'Cinzel', serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--text-primary);
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            width: fit-content;
         }
+        .tag-transform { background: rgba(232, 135, 43, 0.12); color: var(--saffron-light); }
+        .tag-astro { background: rgba(91, 143, 191, 0.12); color: var(--accent-blue); }
+        .tag-store { background: rgba(107, 155, 111, 0.12); color: var(--accent-green); }
 
-        .card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.7;
+        .platform-body h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .platform-body > p {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.8;
             margin-bottom: 20px;
         }
-
-        .card-features {
+        .platform-features {
             list-style: none;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
+            flex: 1;
         }
-        .card-features li {
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            padding: 4px 0;
+        .platform-features li {
+            padding: 5px 0;
+            font-size: 0.95rem;
+            color: var(--text-dim);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
-        .card-features li::before {
-            content: '✦';
-            color: var(--gold);
-            font-size: 0.7rem;
+        .platform-features li .dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
+        .dot-saffron { background: var(--saffron); }
+        .dot-blue { background: var(--accent-blue); }
+        .dot-green { background: var(--accent-green); }
 
-        .card-link {
+        .platform-cta {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: gap 0.3s;
+            transition: gap 0.3s, color 0.3s;
         }
-        .card:hover .card-link { gap: 14px; }
-        .card-link.transform-link { color: var(--saffron); }
-        .card-link.astro-link { color: #6495ED; }
-        .card-link.store-link { color: #66BB6A; }
+        .cta-saffron { color: var(--saffron-light); }
+        .cta-blue { color: var(--accent-blue); }
+        .cta-green { color: var(--accent-green); }
+        .platform-card:hover .platform-cta { gap: 16px; }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px 20px 60px;
-            border-top: 1px solid var(--card-border);
+        /* ═══════════════════════════════════════
+           WHY VEDICS
+        ═══════════════════════════════════════ */
+        .why-section {
+            background: var(--dark-base);
+            position: relative;
+            overflow: hidden;
         }
-        footer p {
-            color: var(--text-secondary);
+        .why-section::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            border-radius: 50%;
+            border: 1px solid rgba(198, 153, 62, 0.04);
+        }
+        .why-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 64px;
+        }
+        .why-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 16px;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .why-item {
+            text-align: center;
+            padding: 36px 24px;
+            border: 1px solid var(--dark-border);
+            border-radius: 20px;
+            background: rgba(17, 13, 10, 0.6);
+            transition: all 0.4s;
+        }
+        .why-item:hover {
+            border-color: rgba(198, 153, 62, 0.2);
+            background: rgba(26, 20, 16, 0.8);
+        }
+        .why-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .why-item h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--gold-light);
+        }
+        .why-item p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════ */
+        footer {
+            background: var(--dark-surface);
+            border-top: 1px solid var(--dark-border);
+            padding: 60px 24px 40px;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand-section h3 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-bottom: 12px;
+        }
+        .footer-brand-section p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-width: 320px;
+        }
+        .footer-col h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--gold-light); }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--dark-border);
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-dim);
             font-size: 0.85rem;
         }
-        footer .footer-brand {
+
+        /* ═══════════════════════════════════════
+           AI CHATBOT
+        ═══════════════════════════════════════ */
+        .chat-toggle {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 2000;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            color: var(--dark-base);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(198, 153, 62, 0.4);
+            transition: all 0.4s;
+        }
+        .chat-toggle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 44px rgba(198, 153, 62, 0.5);
+        }
+        .chat-toggle.active { transform: rotate(45deg); }
+
+        .chat-window {
+            position: fixed;
+            bottom: 104px;
+            right: 28px;
+            z-index: 2000;
+            width: 400px;
+            max-height: 560px;
+            border-radius: 24px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            background: var(--dark-elevated);
+            border: 1px solid var(--dark-border);
+            box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+            animation: chatOpen 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .chat-window.open { display: flex; }
+        @keyframes chatOpen {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .chat-header {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(232, 135, 43, 0.12), rgba(198, 153, 62, 0.08));
+            border-bottom: 1px solid var(--dark-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .chat-header-text h4 {
             font-family: 'Cinzel', serif;
-            color: var(--gold);
-            font-size: 1rem;
-            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--gold-light);
+        }
+        .chat-header-text span {
+            font-size: 0.78rem;
+            color: var(--accent-green);
         }
 
-        /* Animations on scroll */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 360px;
         }
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .chat-messages::-webkit-scrollbar { width: 4px; }
+        .chat-messages::-webkit-scrollbar-track { background: transparent; }
+        .chat-messages::-webkit-scrollbar-thumb { background: var(--dark-border); border-radius: 4px; }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            animation: msgIn 0.3s ease-out;
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: rgba(198, 153, 62, 0.1);
+            border: 1px solid rgba(198, 153, 62, 0.15);
+            color: var(--text-mid);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            color: var(--dark-base);
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+        .chat-msg.typing .dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+        .chat-msg.typing .dots span {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: typingDot 1.4s infinite;
+        }
+        .chat-msg.typing .dots span:nth-child(2) { animation-delay: 0.2s; }
+        .chat-msg.typing .dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingDot {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-6px); opacity: 1; }
         }
 
+        .chat-quick-actions {
+            padding: 8px 20px 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .quick-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--dark-border);
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+            transition: all 0.3s;
+        }
+        .quick-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(198, 153, 62, 0.08);
+        }
+
+        .chat-input-area {
+            padding: 16px 20px;
+            border-top: 1px solid var(--dark-border);
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 24px;
+            border: 1px solid var(--dark-border);
+            background: var(--dark-surface);
+            color: var(--text-bright);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .chat-input::placeholder { color: var(--text-dim); }
+        .chat-input:focus { border-color: var(--gold); }
+        .chat-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            color: var(--dark-base);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        .chat-send:hover { transform: scale(1.08); }
+
+        /* ═══════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 48px; }
+            .science-cards { grid-template-columns: 1fr; }
+            .platform-cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
         @media (max-width: 768px) {
-            header { padding: 60px 20px 30px; }
-            .cards-grid { grid-template-columns: 1fr; gap: 24px; }
-            .card-body { padding: 20px 20px 24px; }
+            .section-pad { padding: 64px 20px; }
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; left: 0; right: 0;
+                background: rgba(8, 6, 4, 0.96);
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid var(--dark-border);
+            }
+            .hero { min-height: 90vh; padding: 100px 20px 60px; }
+            .about-stats { grid-template-columns: 1fr 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+            .chat-window { width: calc(100% - 24px); right: 12px; bottom: 96px; }
         }
     </style>
 </head>
 <body>
-    <div class="bg-pattern"></div>
 
-    <!-- Floating particles -->
-    <div id="particles"></div>
+<div id="particles"></div>
 
-    <div class="content">
-        <header>
-            <span class="om-symbol">🕉️</span>
-            <h1>Vedics</h1>
-            <p class="tagline">Ancient Wisdom &bull; Modern Living</p>
-        </header>
+<!-- ── Navigation ── -->
+<nav id="mainNav">
+    <a href="#" class="nav-brand">Vedics</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#sciences">Sciences</a></li>
+        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#why">Why Vedics</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
 
-        <div class="divider"></div>
-
-        <div class="verse fade-up">
-            <p>"योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय"</p>
-            <p class="translation">Established in yoga, perform actions — Bhagavad Gita 2.48</p>
-        </div>
-
-        <section class="cards-section">
-            <div class="cards-grid">
-                <!-- 10X Vedic Transform -->
-                <a href="https://10x.vedics.net" class="card fade-up" target="_blank" rel="noopener">
-                    <div class="card-icon transform"><img src="images/10x-logo.jpg" alt="10X Vedic Transform Logo" class="circle-logo"></div>
-                    <div class="card-body">
-                        <span class="card-badge badge-transform">Transform</span>
-                        <h2>10X Vedic Transform</h2>
-                        <p>Transform your body, mind, and spirit with ancient Vedic wisdom in a powerful 48-day journey.</p>
-                        <ul class="card-features">
-                            <li>48-Day guided transformation program</li>
-                            <li>Personalized daily rituals & practices</li>
-                            <li>AI-powered Vedic wellness chatbot</li>
-                            <li>Multi-language support</li>
-                        </ul>
-                        <span class="card-link transform-link">Begin Your Journey →</span>
-                    </div>
-                </a>
-
-                <!-- Vedic Astrology -->
-                <a href="https://astro.vedics.net" class="card fade-up" target="_blank" rel="noopener">
-                    <div class="card-icon astro"><img src="images/astro-logo.png" alt="Astro Vedics Logo"></div>
-                    <div class="card-body">
-                        <span class="card-badge badge-astro">Astrology</span>
-                        <h2>Vedic Astrology</h2>
-                        <p>Explore the cosmic blueprint of your life through authentic Jyotish wisdom and planetary insights.</p>
-                        <ul class="card-features">
-                            <li>Birth chart (Kundli) generation</li>
-                            <li>Planetary transit analysis</li>
-                            <li>Dasha period predictions</li>
-                            <li>Personalized remedies & mantras</li>
-                        </ul>
-                        <span class="card-link astro-link">Explore Your Stars →</span>
-                    </div>
-                </a>
-
-                <!-- Wellness Store -->
-                <a href="https://wellnessstore.vedics.net" class="card fade-up" target="_blank" rel="noopener">
-                    <div class="card-icon store">🌿</div>
-                    <div class="card-body">
-                        <span class="card-badge badge-store">Wellness</span>
-                        <h2>AyurVeda Living Store</h2>
-                        <p>AI-powered Ayurvedic wellness consultation with curated authentic products for holistic health.</p>
-                        <ul class="card-features">
-                            <li>AI Dosha analysis & consultation</li>
-                            <li>Curated Ayurvedic products</li>
-                            <li>Personalized wellness plans</li>
-                            <li>Authentic herbal remedies</li>
-                        </ul>
-                        <span class="card-link store-link">Shop Wellness →</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <footer>
-            <p class="footer-brand">Vedics.net</p>
-            <p>&copy; 2026 Vedics. Rooted in tradition, powered by technology.</p>
-        </footer>
+<!-- ── Hero ── -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-om">🕉️</span>
+        <h1 class="heading-decorative">Vedics</h1>
+        <p class="hero-subtitle">Ancient Wisdom &middot; Modern Living</p>
+        <p class="hero-verse devanagari">"योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय"</p>
+        <p class="hero-verse-translation">Established in yoga, perform actions without attachment — Bhagavad Gita 2.48</p>
+        <a href="#platforms" class="hero-cta">Explore Our World ↓</a>
     </div>
+    <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <span class="arrow">↓</span>
+    </div>
+</section>
 
-    <script>
-        // Floating particles
-        const particlesContainer = document.getElementById('particles');
-        const colors = ['rgba(255,153,51,0.4)', 'rgba(212,168,67,0.3)', 'rgba(255,200,100,0.2)'];
-        for (let i = 0; i < 20; i++) {
-            const p = document.createElement('div');
-            p.className = 'particle';
-            p.style.width = p.style.height = Math.random() * 4 + 2 + 'px';
-            p.style.left = Math.random() * 100 + '%';
-            p.style.background = colors[Math.floor(Math.random() * colors.length)];
-            p.style.animationDuration = Math.random() * 15 + 10 + 's';
-            p.style.animationDelay = Math.random() * 10 + 's';
-            particlesContainer.appendChild(p);
+<!-- ── About ── -->
+<section class="about section-pad" id="about">
+    <div class="max-container">
+        <div class="about-grid">
+            <div class="about-text">
+                <span class="ornament reveal">✦ ✦ ✦</span>
+                <h2 class="heading gold-text reveal">What is Vedics?</h2>
+                <p class="reveal reveal-delay-1">
+                    <strong>Vedics.net</strong> is a living bridge between the ancient wisdom traditions of India and the intelligent technologies of today. We bring together <strong>Jyotish</strong> (Vedic astrology), <strong>Ayurveda</strong> (the science of life), and <strong>Yogic transformation</strong> — powered by artificial intelligence — to help you live in harmony with your nature.
+                </p>
+                <p class="reveal reveal-delay-2">
+                    The word <strong>"Veda"</strong> means knowledge — not belief, not dogma — but direct, experiential understanding of the cosmos and your place within it. Our mission is to make this 5,000-year-old knowledge accessible, personalized, and actionable through technology.
+                </p>
+                <div class="about-stats reveal reveal-delay-3">
+                    <div class="stat-item">
+                        <span class="stat-number">5,000+</span>
+                        <span class="stat-label">Years of wisdom tradition</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">11</span>
+                        <span class="stat-label">Transformation pillars</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Languages supported</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">AI</span>
+                        <span class="stat-label">Powered guidance</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="vedic-pillar reveal">
+                    <h4 class="heading">आयुर्वेद · Ayurveda</h4>
+                    <p>The science of life and longevity — understanding your unique constitution (Prakriti) to achieve balance through food, herbs, and daily routines.</p>
+                </div>
+                <div class="vedic-pillar reveal reveal-delay-1">
+                    <h4 class="heading">ज्योतिष · Jyotish</h4>
+                    <p>The science of light — reading the cosmic blueprint encoded at the moment of your birth to understand your karmic patterns and life purpose.</p>
+                </div>
+                <div class="vedic-pillar reveal reveal-delay-2">
+                    <h4 class="heading">योग · Yoga</h4>
+                    <p>The science of union — systematic practices of breath, movement, meditation, and mantra to align body, mind, and spirit with higher consciousness.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Sciences ── -->
+<section class="sciences section-pad" id="sciences">
+    <div class="max-container">
+        <div class="sciences-header">
+            <span class="ornament reveal">◇ ◇ ◇</span>
+            <h2 class="heading gold-text reveal">The Three Vedic Sciences</h2>
+            <p class="reveal reveal-delay-1">Each platform on Vedics.net is rooted in one of the three great Vedic sciences — interconnected paths to a life of purpose, health, and self-knowledge.</p>
+        </div>
+        <div class="science-cards">
+            <div class="science-card reveal">
+                <span class="science-icon">🔥</span>
+                <h3 class="heading">Transformation</h3>
+                <span class="sanskrit devanagari">परिवर्तन · Parivartan</span>
+                <p>The Vedic path of transformation is a structured, disciplined journey. Through the 11 pillars — from waking at Brahma Muhurta (4:30 AM) to Sattvic diet, pranayama, mantra, and selfless service — you systematically rewire your body, mind, and energy field over 48 days.</p>
+                <ul>
+                    <li>Wake before sunrise to harness cosmic energy</li>
+                    <li>Sattvic food to purify body and mind</li>
+                    <li>Pranayama to master life force (Prana)</li>
+                    <li>Meditation to connect with Brahman</li>
+                </ul>
+            </div>
+            <div class="science-card reveal reveal-delay-1">
+                <span class="science-icon">🌟</span>
+                <h3 class="heading">Astrology</h3>
+                <span class="sanskrit devanagari">ज्योतिष · Jyotish Shastra</span>
+                <p>Vedic astrology is far more than prediction — it is a mirror. Your birth chart (Kundli) maps the karmic imprints of past lives and reveals your Dharma in this one. Through Nakshatras, Dashas, and planetary transits, Jyotish illuminates the timing and nature of life's unfolding.</p>
+                <ul>
+                    <li>27 Nakshatras reveal personality and destiny</li>
+                    <li>Dasha periods map life's chapters</li>
+                    <li>Remedies through mantras, gems, and rituals</li>
+                    <li>Compatibility analysis for relationships</li>
+                </ul>
+            </div>
+            <div class="science-card reveal reveal-delay-2">
+                <span class="science-icon">🌿</span>
+                <h3 class="heading">Wellness</h3>
+                <span class="sanskrit devanagari">आरोग्य · Arogya</span>
+                <p>Ayurveda sees each person as a unique combination of five elements expressed through three Doshas — Vata, Pitta, and Kapha. True wellness isn't one-size-fits-all. It's about understanding YOUR constitution and living in alignment with your nature through food, herbs, oils, and daily rituals.</p>
+                <ul>
+                    <li>Discover your Dosha (Vata, Pitta, Kapha)</li>
+                    <li>AI-personalized herbal recommendations</li>
+                    <li>45+ authentic Ayurvedic products</li>
+                    <li>Safety-checked for allergies and interactions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Platforms ── -->
+<section class="platforms section-pad" id="platforms">
+    <div class="max-container">
+        <div class="platforms-header">
+            <span class="ornament reveal">✦ ✦ ✦</span>
+            <h2 class="heading gold-text reveal">Our Platforms</h2>
+            <p class="reveal reveal-delay-1">Three living applications — each a gateway into a different dimension of Vedic wisdom. All AI-powered. All interconnected.</p>
+        </div>
+        <div class="platform-cards">
+            <!-- 10X -->
+            <a href="https://10x.vedics.net" class="platform-card reveal" target="_blank" rel="noopener">
+                <div class="platform-logo bg-transform">
+                    <img src="images/10x-logo.jpg" alt="10X Vedic Transform" class="circle">
+                </div>
+                <div class="platform-body">
+                    <span class="platform-tag tag-transform">Transform</span>
+                    <h3 class="heading">10X Vedic Transform</h3>
+                    <p>A 48-day guided journey through 11 Vedic pillars. Wake at Brahma Muhurta, practice Pranayama, follow Sattvic diet, chant mantras, and emerge transformed.</p>
+                    <ul class="platform-features">
+                        <li><span class="dot dot-saffron"></span>48-day structured transformation</li>
+                        <li><span class="dot dot-saffron"></span>11 daily Vedic practice pillars</li>
+                        <li><span class="dot dot-saffron"></span>AI wellness chatbot guidance</li>
+                        <li><span class="dot dot-saffron"></span>Karma points and streak tracking</li>
+                        <li><span class="dot dot-saffron"></span>6 language support</li>
+                    </ul>
+                    <span class="platform-cta cta-saffron">Begin Your Journey →</span>
+                </div>
+            </a>
+            <!-- Astro -->
+            <a href="https://astro.vedics.net" class="platform-card reveal reveal-delay-1" target="_blank" rel="noopener">
+                <div class="platform-logo bg-astro">
+                    <img src="images/astro-logo.png" alt="Astro Vedics">
+                </div>
+                <div class="platform-body">
+                    <span class="platform-tag tag-astro">Astrology</span>
+                    <h3 class="heading">Astro Vedics</h3>
+                    <p>Authentic Vedic astrology powered by AI. Generate your Kundli, explore Nakshatras, check Dasha periods, and receive personalized planetary remedies.</p>
+                    <ul class="platform-features">
+                        <li><span class="dot dot-blue"></span>Free birth chart (Kundli) generation</li>
+                        <li><span class="dot dot-blue"></span>Daily Panchang and horoscopes</li>
+                        <li><span class="dot dot-blue"></span>Compatibility matching</li>
+                        <li><span class="dot dot-blue"></span>Dasha period analysis</li>
+                        <li><span class="dot dot-blue"></span>Personalized remedies and mantras</li>
+                    </ul>
+                    <span class="platform-cta cta-blue">Explore Your Stars →</span>
+                </div>
+            </a>
+            <!-- Store -->
+            <a href="https://wellnessstore.vedics.net" class="platform-card reveal reveal-delay-2" target="_blank" rel="noopener">
+                <div class="platform-logo bg-store">
+                    <span class="emoji-icon">🌿</span>
+                </div>
+                <div class="platform-body">
+                    <span class="platform-tag tag-store">Wellness</span>
+                    <h3 class="heading">AyurVeda Living</h3>
+                    <p>AI-powered Ayurvedic consultation and curated wellness products. Discover your Dosha, get personalized recommendations, and shop authentic remedies.</p>
+                    <ul class="platform-features">
+                        <li><span class="dot dot-green"></span>AI Dosha analysis and consultation</li>
+                        <li><span class="dot dot-green"></span>45+ curated Ayurvedic products</li>
+                        <li><span class="dot dot-green"></span>Supplements, teas, oils, and rituals</li>
+                        <li><span class="dot dot-green"></span>Safety checks for allergies</li>
+                        <li><span class="dot dot-green"></span>Personalized wellness routines</li>
+                    </ul>
+                    <span class="platform-cta cta-green">Shop Wellness →</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── Why Vedics ── -->
+<section class="why-section section-pad" id="why">
+    <div class="max-container">
+        <div class="why-header">
+            <span class="ornament reveal">◈ ◈ ◈</span>
+            <h2 class="heading gold-text reveal">Why Vedics?</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-item reveal">
+                <span class="why-icon">🧬</span>
+                <h4>Personalized, Not Generic</h4>
+                <p>Every recommendation is tailored to your unique constitution, birth chart, and goals — not cookie-cutter advice.</p>
+            </div>
+            <div class="why-item reveal reveal-delay-1">
+                <span class="why-icon">🤖</span>
+                <h4>AI Meets Ancient Wisdom</h4>
+                <p>We use artificial intelligence to make 5,000 years of Vedic knowledge accessible, interactive, and actionable for modern life.</p>
+            </div>
+            <div class="why-item reveal reveal-delay-2">
+                <span class="why-icon">🔗</span>
+                <h4>Interconnected Sciences</h4>
+                <p>Astrology, Ayurveda, and Yoga aren't separate — they're one unified system. Our platforms reflect this wholeness.</p>
+            </div>
+            <div class="why-item reveal reveal-delay-3">
+                <span class="why-icon">🌍</span>
+                <h4>Multilingual Access</h4>
+                <p>Available in English, Hindi, Tamil, Telugu, Kannada, and Malayalam — making Vedic wisdom accessible across India and beyond.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand-section">
+            <h3>Vedics.net</h3>
+            <p>Rooted in 5,000 years of tradition, powered by modern technology. Transforming lives through the timeless wisdom of the Vedas.</p>
+        </div>
+        <div class="footer-col">
+            <h4 class="heading">Platforms</h4>
+            <a href="https://10x.vedics.net" target="_blank">10X Vedic Transform</a>
+            <a href="https://astro.vedics.net" target="_blank">Astro Vedics</a>
+            <a href="https://wellnessstore.vedics.net" target="_blank">AyurVeda Living</a>
+        </div>
+        <div class="footer-col">
+            <h4 class="heading">Sciences</h4>
+            <a href="#sciences">Vedic Astrology</a>
+            <a href="#sciences">Ayurveda</a>
+            <a href="#sciences">Yoga &amp; Transformation</a>
+        </div>
+        <div class="footer-col">
+            <h4 class="heading">Connect</h4>
+            <a href="mailto:contact@vedics.net">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Vedics.net — All rights reserved</span>
+        <span>Built with 🕉️ and AI</span>
+    </div>
+</footer>
+
+<!-- ── AI Chatbot ── -->
+<button class="chat-toggle" id="chatToggle" aria-label="Open chat">🙏</button>
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="chat-avatar">🙏</div>
+        <div class="chat-header-text">
+            <h4>Vedic Wisdom Guide</h4>
+            <span>● Online — Ask me anything</span>
+        </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">Namaste! 🙏 I'm your Vedic Wisdom Guide. Ask me about astrology, Ayurveda, yoga, transformation, or explore our platforms. How can I help you today?</div>
+    </div>
+    <div class="chat-quick-actions" id="quickActions">
+        <button class="quick-btn" data-q="What is Vedic astrology?">Vedic Astrology</button>
+        <button class="quick-btn" data-q="Tell me about the 48-day transformation">48-Day Program</button>
+        <button class="quick-btn" data-q="What is my Dosha?">My Dosha</button>
+        <button class="quick-btn" data-q="What is Ayurveda?">Ayurveda</button>
+        <button class="quick-btn" data-q="What is Pranayama?">Pranayama</button>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Ask about Vedic wisdom..." autocomplete="off">
+        <button class="chat-send" id="chatSend">➤</button>
+    </div>
+</div>
+
+<script>
+// ── Particles ──
+const pc = document.getElementById('particles');
+const cols = ['rgba(232,135,43,0.35)','rgba(198,153,62,0.25)','rgba(255,200,120,0.2)'];
+for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = Math.random() * 3 + 1.5;
+    p.style.width = p.style.height = s + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = cols[Math.floor(Math.random() * cols.length)];
+    p.style.animationDuration = (Math.random() * 18 + 12) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    pc.appendChild(p);
+}
+
+// ── Scroll reveal ──
+const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
         }
+    });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-        // Scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, i) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => entry.target.classList.add('visible'), i * 150);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-    </script>
+// ── Nav scroll effect ──
+window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Mobile nav toggle ──
+document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ── Chatbot ──
+const chatToggle = document.getElementById('chatToggle');
+const chatWindow = document.getElementById('chatWindow');
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+
+chatToggle.addEventListener('click', () => {
+    chatWindow.classList.toggle('open');
+    chatToggle.classList.toggle('active');
+});
+
+const vedicKB = {
+    'astrology': `<strong>Vedic Astrology (Jyotish)</strong> is the ancient Indian science of light. Unlike Western astrology, it uses the sidereal zodiac and incorporates Nakshatras (27 lunar mansions), Dashas (planetary periods), and detailed divisional charts.\n\n🌟 Get your free birth chart at <a href="https://astro.vedics.net" target="_blank" style="color:var(--gold-light)">astro.vedics.net</a>`,
+
+    'transform': `<strong>The 10X Vedic Transform</strong> is a 48-day journey through 11 pillars of Vedic wisdom:\n\n🔥 Brahma Muhurta (5AM wake-up)\n🥗 Sattvic Diet\n🧘 Pranayama & Meditation\n📿 Mantra Chanting\n🙏 Selfless Service (Seva)\n\nIt's designed to rewire your body, mind, and energy.\n\n👉 Start at <a href="https://10x.vedics.net" target="_blank" style="color:var(--gold-light)">10x.vedics.net</a>`,
+
+    'dosha': `In Ayurveda, your <strong>Dosha</strong> is your unique mind-body constitution:\n\n💨 <strong>Vata</strong> — Air + Space: Creative, quick, light\n🔥 <strong>Pitta</strong> — Fire + Water: Focused, intense, driven\n🌍 <strong>Kapha</strong> — Earth + Water: Calm, strong, nurturing\n\nMost people are a blend of two. Our AI can analyze your Dosha!\n\n🌿 Try it at <a href="https://wellnessstore.vedics.net" target="_blank" style="color:var(--gold-light)">wellnessstore.vedics.net</a>`,
+
+    'ayurveda': `<strong>Ayurveda</strong> (आयुर्वेद) literally means "Science of Life." It's a 5,000-year-old holistic healing system that treats each person as unique.\n\nKey principles:\n◈ Balance the three Doshas\n◈ Eat according to your constitution\n◈ Use herbs, oils, and daily rituals\n◈ Live in harmony with nature's rhythms\n\n🌿 Explore Ayurvedic products at <a href="https://wellnessstore.vedics.net" target="_blank" style="color:var(--gold-light)">wellnessstore.vedics.net</a>`,
+
+    'pranayama': `<strong>Pranayama</strong> (प्राणायाम) means "mastery of life force." It's the Vedic science of breath control.\n\nKey techniques:\n◈ <strong>Anulom Vilom</strong> — Alternate nostril breathing\n◈ <strong>Kapalbhati</strong> — Skull-shining breath\n◈ <strong>Bhramari</strong> — Bee breath for calm\n◈ <strong>Ujjayi</strong> — Victorious breath\n\nPranayama is one of the 11 pillars in our 48-day program.\n\n🔥 Practice daily at <a href="https://10x.vedics.net" target="_blank" style="color:var(--gold-light)">10x.vedics.net</a>`,
+
+    'kundli': `A <strong>Kundli</strong> (birth chart) maps the exact position of planets at your birth time and place. It reveals:\n\n◈ Your personality and strengths\n◈ Career and wealth potential\n◈ Relationship compatibility\n◈ Health tendencies\n◈ Karmic lessons and life purpose\n\n🌟 Generate your free Kundli at <a href="https://astro.vedics.net" target="_blank" style="color:var(--gold-light)">astro.vedics.net</a>`,
+
+    'nakshatra': `<strong>Nakshatras</strong> are 27 lunar mansions — far more detailed than zodiac signs. Each Nakshatra has:\n\n◈ A ruling deity and planet\n◈ Unique personality traits\n◈ Specific strengths and challenges\n◈ Compatible and incompatible Nakshatras\n\nYour Nakshatra is determined by the Moon's position at birth.\n\n🌟 Discover yours at <a href="https://astro.vedics.net" target="_blank" style="color:var(--gold-light)">astro.vedics.net</a>`,
+
+    'vedics': `<strong>Vedics.net</strong> is your gateway to three interconnected Vedic sciences:\n\n🔥 <strong>10X Vedic Transform</strong> — 48-day transformation program\n🌟 <strong>Astro Vedics</strong> — AI-powered Vedic astrology\n🌿 <strong>AyurVeda Living</strong> — Wellness store with AI consultation\n\nAll powered by AI. All rooted in 5,000 years of wisdom.`,
+
+    'default': `That's a wonderful question! While I have deep knowledge of Vedic sciences, I'd love to guide you to the right place:\n\n🔥 For transformation → <a href="https://10x.vedics.net" target="_blank" style="color:var(--gold-light)">10x.vedics.net</a>\n🌟 For astrology → <a href="https://astro.vedics.net" target="_blank" style="color:var(--gold-light)">astro.vedics.net</a>\n🌿 For wellness → <a href="https://wellnessstore.vedics.net" target="_blank" style="color:var(--gold-light)">wellnessstore.vedics.net</a>\n\nEach platform has its own specialized AI assistant!`
+};
+
+function findAnswer(q) {
+    q = q.toLowerCase();
+    if (/astro|jyotish|horoscope|zodiac|planet|rashi/.test(q)) return vedicKB.astrology;
+    if (/transform|48.?day|pillar|journey|10x|program/.test(q)) return vedicKB.transform;
+    if (/dosha|vata|pitta|kapha|constitution/.test(q)) return vedicKB.dosha;
+    if (/ayurveda|ayurvedic|herb|wellness|healing/.test(q)) return vedicKB.ayurveda;
+    if (/pranayam|breath|breathing/.test(q)) return vedicKB.pranayama;
+    if (/kundli|kundali|birth.?chart|natal/.test(q)) return vedicKB.kundli;
+    if (/nakshatra|lunar|mansion|moon/.test(q)) return vedicKB.nakshatra;
+    if (/vedics|vedic|what.?is|about|platform/.test(q)) return vedicKB.vedics;
+    return vedicKB.default;
+}
+
+function addMsg(text, sender) {
+    const d = document.createElement('div');
+    d.className = 'chat-msg ' + sender;
+    d.innerHTML = text.replace(/\n/g, '<br>');
+    chatMessages.appendChild(d);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return d;
+}
+
+function showTyping() {
+    const d = document.createElement('div');
+    d.className = 'chat-msg bot typing';
+    d.id = 'typingIndicator';
+    d.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+    chatMessages.appendChild(d);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeTyping() {
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+}
+
+function handleSend() {
+    const q = chatInput.value.trim();
+    if (!q) return;
+    addMsg(q, 'user');
+    chatInput.value = '';
+    showTyping();
+    setTimeout(() => {
+        removeTyping();
+        addMsg(findAnswer(q), 'bot');
+    }, 800 + Math.random() * 600);
+}
+
+chatSend.addEventListener('click', handleSend);
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleSend(); });
+
+document.querySelectorAll('.quick-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        chatInput.value = btn.dataset.q;
+        handleSend();
+        document.getElementById('quickActions').style.display = 'none';
+    });
+});
+</script>
 </body>
 </html>
