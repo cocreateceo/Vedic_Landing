@@ -192,6 +192,14 @@
             filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
             transition: transform 0.4s ease;
         }
+        .card-icon img.circle-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 30px rgba(255, 153, 51, 0.2);
+        }
         .card:hover .card-icon img {
             transform: scale(1.05);
         }
@@ -331,7 +339,7 @@
             <div class="cards-grid">
                 <!-- 10X Vedic Transform -->
                 <a href="https://10x.vedics.net" class="card fade-up" target="_blank" rel="noopener">
-                    <div class="card-icon transform"><img src="images/10x-logo.jpg" alt="10X Vedic Transform Logo"></div>
+                    <div class="card-icon transform"><img src="images/10x-logo.jpg" alt="10X Vedic Transform Logo" class="circle-logo"></div>
                     <div class="card-body">
                         <span class="card-badge badge-transform">Transform</span>
                         <h2>10X Vedic Transform</h2>
