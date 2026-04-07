@@ -164,13 +164,13 @@
            HERO
         ═══════════════════════════════════════ */
         .hero {
-            min-height: 100vh;
+            min-height: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             text-align: center;
-            padding: 120px 24px 80px;
+            padding: 140px 24px 100px;
             position: relative;
             overflow: hidden;
         }
@@ -257,6 +257,17 @@
         .hero-cta:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 50px rgba(198, 153, 62, 0.5);
+        }
+
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 64px;
+            position: relative;
+            z-index: 1;
         }
 
         .hero-scroll-hint {
@@ -931,7 +942,7 @@
         @media (max-width: 1024px) {
             .about-grid { grid-template-columns: 1fr; gap: 48px; }
             .science-cards { grid-template-columns: 1fr; }
-            .platform-cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+            .hero-cards, .platform-cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
             .why-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-grid { grid-template-columns: 1fr 1fr; }
         }
@@ -949,7 +960,8 @@
                 gap: 20px;
                 border-bottom: 1px solid var(--dark-border);
             }
-            .hero { min-height: 90vh; padding: 100px 20px 60px; }
+            .hero { min-height: auto; padding: 100px 20px 60px; }
+            .hero-cards { margin-top: 40px; }
             .about-stats { grid-template-columns: 1fr 1fr; }
             .why-grid { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -984,12 +996,67 @@
         <p class="hero-subtitle">Ancient Wisdom &middot; Modern Living</p>
         <p class="hero-verse devanagari">"योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय"</p>
         <p class="hero-verse-translation">Established in yoga, perform actions without attachment — Bhagavad Gita 2.48</p>
-        <a href="#platforms" class="hero-cta">Explore Our World ↓</a>
+        <a href="#about" class="hero-cta">Explore Our World ↓</a>
     </div>
-    <div class="hero-scroll-hint">
-        <span>Scroll</span>
-        <span class="arrow">↓</span>
+
+    <!-- Platform cards in hero -->
+    <div class="hero-cards">
+        <a href="https://10x.vedics.net" class="platform-card reveal" target="_blank" rel="noopener">
+            <div class="platform-logo bg-transform">
+                <img src="images/10x-logo.jpg" alt="10X Vedic Transform" class="circle">
+            </div>
+            <div class="platform-body">
+                <span class="platform-tag tag-transform">Transform</span>
+                <h3 class="heading">10X Vedic Transform</h3>
+                <p>A 48-day guided journey through 11 Vedic pillars. Wake at Brahma Muhurta, practice Pranayama, follow Sattvic diet, chant mantras, and emerge transformed.</p>
+                <ul class="platform-features">
+                    <li><span class="dot dot-saffron"></span>48-day structured transformation</li>
+                    <li><span class="dot dot-saffron"></span>11 daily Vedic practice pillars</li>
+                    <li><span class="dot dot-saffron"></span>AI wellness chatbot guidance</li>
+                    <li><span class="dot dot-saffron"></span>Karma points and streak tracking</li>
+                    <li><span class="dot dot-saffron"></span>6 language support</li>
+                </ul>
+                <span class="platform-cta cta-saffron">Begin Your Journey →</span>
+            </div>
+        </a>
+        <a href="https://astro.vedics.net" class="platform-card reveal reveal-delay-1" target="_blank" rel="noopener">
+            <div class="platform-logo bg-astro">
+                <img src="images/astro-logo.png" alt="Astro Vedics">
+            </div>
+            <div class="platform-body">
+                <span class="platform-tag tag-astro">Astrology</span>
+                <h3 class="heading">Astro Vedics</h3>
+                <p>Authentic Vedic astrology powered by AI. Generate your Kundli, explore Nakshatras, check Dasha periods, and receive personalized planetary remedies.</p>
+                <ul class="platform-features">
+                    <li><span class="dot dot-blue"></span>Free birth chart (Kundli) generation</li>
+                    <li><span class="dot dot-blue"></span>Daily Panchang and horoscopes</li>
+                    <li><span class="dot dot-blue"></span>Compatibility matching</li>
+                    <li><span class="dot dot-blue"></span>Dasha period analysis</li>
+                    <li><span class="dot dot-blue"></span>Personalized remedies and mantras</li>
+                </ul>
+                <span class="platform-cta cta-blue">Explore Your Stars →</span>
+            </div>
+        </a>
+        <a href="https://wellnessstore.vedics.net" class="platform-card reveal reveal-delay-2" target="_blank" rel="noopener">
+            <div class="platform-logo bg-store">
+                <span class="emoji-icon">🌿</span>
+            </div>
+            <div class="platform-body">
+                <span class="platform-tag tag-store">Wellness</span>
+                <h3 class="heading">AyurVeda Living</h3>
+                <p>AI-powered Ayurvedic consultation and curated wellness products. Discover your Dosha, get personalized recommendations, and shop authentic remedies.</p>
+                <ul class="platform-features">
+                    <li><span class="dot dot-green"></span>AI Dosha analysis and consultation</li>
+                    <li><span class="dot dot-green"></span>45+ curated Ayurvedic products</li>
+                    <li><span class="dot dot-green"></span>Supplements, teas, oils, and rituals</li>
+                    <li><span class="dot dot-green"></span>Safety checks for allergies</li>
+                    <li><span class="dot dot-green"></span>Personalized wellness routines</li>
+                </ul>
+                <span class="platform-cta cta-green">Shop Wellness →</span>
+            </div>
+        </a>
     </div>
+
 </section>
 
 <!-- ── About ── -->
@@ -1091,75 +1158,7 @@
     </div>
 </section>
 
-<!-- ── Platforms ── -->
-<section class="platforms section-pad" id="platforms">
-    <div class="max-container">
-        <div class="platforms-header">
-            <span class="ornament reveal">✦ ✦ ✦</span>
-            <h2 class="heading gold-text reveal">Our Platforms</h2>
-            <p class="reveal reveal-delay-1">Three living applications — each a gateway into a different dimension of Vedic wisdom. All AI-powered. All interconnected.</p>
-        </div>
-        <div class="platform-cards">
-            <!-- 10X -->
-            <a href="https://10x.vedics.net" class="platform-card reveal" target="_blank" rel="noopener">
-                <div class="platform-logo bg-transform">
-                    <img src="images/10x-logo.jpg" alt="10X Vedic Transform" class="circle">
-                </div>
-                <div class="platform-body">
-                    <span class="platform-tag tag-transform">Transform</span>
-                    <h3 class="heading">10X Vedic Transform</h3>
-                    <p>A 48-day guided journey through 11 Vedic pillars. Wake at Brahma Muhurta, practice Pranayama, follow Sattvic diet, chant mantras, and emerge transformed.</p>
-                    <ul class="platform-features">
-                        <li><span class="dot dot-saffron"></span>48-day structured transformation</li>
-                        <li><span class="dot dot-saffron"></span>11 daily Vedic practice pillars</li>
-                        <li><span class="dot dot-saffron"></span>AI wellness chatbot guidance</li>
-                        <li><span class="dot dot-saffron"></span>Karma points and streak tracking</li>
-                        <li><span class="dot dot-saffron"></span>6 language support</li>
-                    </ul>
-                    <span class="platform-cta cta-saffron">Begin Your Journey →</span>
-                </div>
-            </a>
-            <!-- Astro -->
-            <a href="https://astro.vedics.net" class="platform-card reveal reveal-delay-1" target="_blank" rel="noopener">
-                <div class="platform-logo bg-astro">
-                    <img src="images/astro-logo.png" alt="Astro Vedics">
-                </div>
-                <div class="platform-body">
-                    <span class="platform-tag tag-astro">Astrology</span>
-                    <h3 class="heading">Astro Vedics</h3>
-                    <p>Authentic Vedic astrology powered by AI. Generate your Kundli, explore Nakshatras, check Dasha periods, and receive personalized planetary remedies.</p>
-                    <ul class="platform-features">
-                        <li><span class="dot dot-blue"></span>Free birth chart (Kundli) generation</li>
-                        <li><span class="dot dot-blue"></span>Daily Panchang and horoscopes</li>
-                        <li><span class="dot dot-blue"></span>Compatibility matching</li>
-                        <li><span class="dot dot-blue"></span>Dasha period analysis</li>
-                        <li><span class="dot dot-blue"></span>Personalized remedies and mantras</li>
-                    </ul>
-                    <span class="platform-cta cta-blue">Explore Your Stars →</span>
-                </div>
-            </a>
-            <!-- Store -->
-            <a href="https://wellnessstore.vedics.net" class="platform-card reveal reveal-delay-2" target="_blank" rel="noopener">
-                <div class="platform-logo bg-store">
-                    <span class="emoji-icon">🌿</span>
-                </div>
-                <div class="platform-body">
-                    <span class="platform-tag tag-store">Wellness</span>
-                    <h3 class="heading">AyurVeda Living</h3>
-                    <p>AI-powered Ayurvedic consultation and curated wellness products. Discover your Dosha, get personalized recommendations, and shop authentic remedies.</p>
-                    <ul class="platform-features">
-                        <li><span class="dot dot-green"></span>AI Dosha analysis and consultation</li>
-                        <li><span class="dot dot-green"></span>45+ curated Ayurvedic products</li>
-                        <li><span class="dot dot-green"></span>Supplements, teas, oils, and rituals</li>
-                        <li><span class="dot dot-green"></span>Safety checks for allergies</li>
-                        <li><span class="dot dot-green"></span>Personalized wellness routines</li>
-                    </ul>
-                    <span class="platform-cta cta-green">Shop Wellness →</span>
-                </div>
-            </a>
-        </div>
-    </div>
-</section>
+<!-- Platforms section removed — cards are now in Hero -->
 
 <!-- ── Why Vedics ── -->
 <section class="why-section section-pad" id="why">
